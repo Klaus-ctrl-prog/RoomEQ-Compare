@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" role="img">
+<title>Zielfehler am Hauptplatz</title>
+<rect width="720" height="312" rx="12" fill="#10232c"/>
+<text x="27" y="32" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#7fbfae">RoomEQ Compare    /    SYNTHETISCH</text>
+<text x="27" y="66" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#d5dee3">Zielfehler am Hauptplatz</text>
+<text x="27" y="106" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d5dee3">L    Vorher</text>
+<rect x="154" y="93" width="390.00" height="14" rx="4" fill="#d4b7f8"/>
+<text x="575" y="106" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d5dee3">3,000 dB</text>
+<text x="27" y="147" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d5dee3">L    Nachher</text>
+<rect x="154" y="134" width="130.00" height="14" rx="4" fill="#6cdbc7"/>
+<text x="575" y="147" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d5dee3">1,000 dB</text>
+<text x="27" y="188" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d5dee3">R    Vorher</text>
+<rect x="154" y="175" width="312.00" height="14" rx="4" fill="#d4b7f8"/>
+<text x="575" y="188" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d5dee3">2,400 dB</text>
+<text x="27" y="229" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d5dee3">R    Nachher</text>
+<rect x="154" y="216" width="104.00" height="14" rx="4" fill="#6cdbc7"/>
+<text x="575" y="229" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d5dee3">0,800 dB</text>
+<text x="27" y="284" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#b7c9d0">Kleinere Werte sind günstiger. Keine echte Nachmessung.</text>
+</svg>

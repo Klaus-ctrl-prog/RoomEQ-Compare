@@ -1,0 +1,19 @@
+SYNTHETISCH · Rechenprobe · keine Nachmessung · L · besser
+Am Hauptplatz besser.
+Hauptplatz und Nahmittel gewinnen.
+Spectrum · 20.00 bis 160.00 Hz · Zielfehler in dB
+                 vorher   nachher   Änderung
+Hauptplatz        3.000     1.000    -2.000
+nah               3.000     1.000    -2.000
+fern           entfernte Plätze nicht gemessen
+Ungünstigste Änderung · P01, P02, P03 · -2.000 dB
+Fehler gestiegen an 0 von 3 Plätzen.
+Rechengrenze für das Beispiel · Grenze 0.100 dB · ab dieser Grenze schlechter an 0.
+Decay · offen
+Spektrogramm · offen
+Gruppenlaufzeit · offen
+Pegelreserve · offen
+Klirr · offen
+Hörbarkeit bleibt offen. Die Rechengrenze ist keine Hörschwelle.
+Zusatztexte aus dem Vergleichsplan, ohne Einfluss auf das Urteil.
+Kleinere Zielfehler sind günstiger. Keine Filter- oder Messfreigabe.

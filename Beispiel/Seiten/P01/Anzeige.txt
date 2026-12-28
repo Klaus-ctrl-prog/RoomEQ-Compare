@@ -1,0 +1,16 @@
+SYNTHETISCH · P01 · L minus R in dB
+Positiv bedeutet links lauter. Abstand ist der RMS der Differenz.
+Band Hz       vorher Δ / RMS      Wiederholung        nachher        Änderung RMS
+Unter 300 Hz
+   20–40     +0.600 /  0.600  +0.608 /  0.608  +0.200 /  0.200  -0.400 näher
+   40–80     +0.600 /  0.600  +0.608 /  0.608  +0.200 /  0.200  -0.400 näher
+   80–160    +0.600 /  0.600  +0.608 /  0.608  +0.200 /  0.200  -0.400 näher
+  160–300               offen             offen             offen
+Ab 300 Hz
+  300–600               offen             offen             offen
+  600–1200              offen             offen             offen
+ 1200–2400              offen             offen             offen
+ 2400–4800              offen             offen             offen
+ 4800–9600              offen             offen             offen
+ 9600–19200             offen             offen             offen
+Hörbarkeit unklar. Nur Anzeige ohne Einfluss auf das Urteil.

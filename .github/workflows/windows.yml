@@ -1,0 +1,30 @@
+name: Windows comparison
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Test committed tree and build local reports
+        shell: pwsh
+        run: |
+          git archive --format=zip --output="$env:RUNNER_TEMP\Quelle.zip" HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $source = "$env:RUNNER_TEMP\Übung mit Leerzeichen"
+          Expand-Archive -LiteralPath "$env:RUNNER_TEMP\Quelle.zip" -DestinationPath $source
+          python -I -B -X utf8 "$source\pruefen.py" "$env:RUNNER_TEMP\Results"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: compare-windows
+          path: ${{ runner.temp }}/Results/
+          if-no-files-found: error
+          retention-days: 7

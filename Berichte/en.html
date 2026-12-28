@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>RoomEQ Compare · SYNTHETIC · Practice only</title><style>:root{--base:#10232c;--field:#203944;--button:#335867;--text:#d5dee3;--main:#7fbfae;--ink:#10232c;--stop:#a62d39;--bright:#f9eff2;--focus:#f7ce76;--edge:#70909f;--muted:#b7c9d0;--left:#85caff;--right:#ffbe65;--before:#d4b7f8;--after:#6cdbc7;}
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw;max-width:1000px;background:var(--base);
+color:var(--text);font:16px/1.48 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:2rem;letter-spacing:-.03em;margin:6px 0}h2{font-size:1.18rem;margin:.3em 0}
+header,footer{color:var(--muted)}header{border-bottom:2px solid var(--main);padding-bottom:.8rem}
+strong{display:inline-block;background:var(--main);color:var(--ink);padding:.22rem .65rem;border-radius:.3rem}
+section,details{margin-top:1rem;padding:1rem;border-radius:12px;background:var(--field);break-inside:avoid}
+section{border-top:4px solid var(--left)}section+section{border-top-color:var(--right)}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,385px),1fr));gap:1rem}
+div{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:6px 4px;
+border-bottom:1px solid var(--edge)}td:first-child,th:first-child{text-align:left}
+small,footer{display:block;font-size:.86rem;margin:1em 0;overflow-wrap:anywhere}summary{cursor:pointer}
+summary:focus-visible{outline:2px solid var(--focus)}p{margin:.6rem 0}
+@media print{body{font-size:10pt;padding:0}main{display:block}section,.bandstart{break-inside:avoid}
+section,details{padding:.25rem}summary{font-weight:bold}footer{font-size:8pt}}
+@media print{:root{--base:#ffffff;--field:#ffffff;--button:#d1dfdf;--text:#18323d;--main:#7fbfae;--ink:#10232c;--stop:#a62d39;--bright:#f9eff2;--focus:#664093;--edge:#54707a;--muted:#425b64;--left:#00568c;--right:#8a4300;--before:#6e418c;--after:#00645c;}}</style></head><body>
+<header>RoomEQ Compare &nbsp; / &nbsp; 0.1.0</header><h1>Before and after</h1>
+<strong>SYNTHETIC · Practice only</strong>
+<p>Target error in dB. Δ = After minus Before. A negative value means less error.</p>
+<p>The 0.100 dB threshold is a rule for this example. Audibility is unknown.</p>
+<main>
+<section><h2>Left · Better</h2><p>The main seat and the nearby average improved.</p>
+<small>20–160 Hz · Threshold 0.100 dB</small>
+<div><table><thead><tr><th>Seat</th><th>Before</th><th>After</th><th>Δ dB</th></tr></thead><tbody><tr><td>Main</td><td>3.000</td><td>1.000</td><td>-2.000</td></tr><tr><td>Nearby</td><td>3.000</td><td>1.000</td><td>-2.000</td></tr><tr><td>P01</td><td>3.000</td><td>1.000</td><td>-2.000</td></tr><tr><td>P02</td><td>3.000</td><td>1.000</td><td>-2.000</td></tr><tr><td>P03</td><td>3.000</td><td>1.000</td><td>-2.000</td></tr></tbody></table></div>
+<small>Least favourable change at P01, P02, P03 · -2.000 dB</small></section>
+<section><h2>Right · Better</h2><p>The main seat and the nearby average improved.</p>
+<small>20–160 Hz · Threshold 0.100 dB</small>
+<div><table><thead><tr><th>Seat</th><th>Before</th><th>After</th><th>Δ dB</th></tr></thead><tbody><tr><td>Main</td><td>2.400</td><td>0.800</td><td>-1.600</td></tr><tr><td>Nearby</td><td>2.400</td><td>0.800</td><td>-1.600</td></tr><tr><td>P01</td><td>2.400</td><td>0.800</td><td>-1.600</td></tr><tr><td>P02</td><td>2.400</td><td>0.800</td><td>-1.600</td></tr><tr><td>P03</td><td>2.400</td><td>0.800</td><td>-1.600</td></tr></tbody></table></div>
+<small>Least favourable change at P01, P02, P03 · -1.600 dB</small></section>
+</main><article class="bandstart">
+<h2>Left and right difference</h2>
+<p>RMS in dB per band. A dash indicates missing data. These values do not affect the verdict.</p>
+<details open><summary>P01</summary>
+<div><table><thead><tr><th>Hz</th><th>Before</th><th>Repeat</th><th>After</th></tr></thead><tbody><tr><td>20–40</td><td>0.600</td><td>0.608</td><td>0.200</td></tr><tr><td>40–80</td><td>0.600</td><td>0.608</td><td>0.200</td></tr><tr><td>80–160</td><td>0.600</td><td>0.608</td><td>0.200</td></tr></tbody></table></div>
+</details>
+</article>
+<details open><summary>P02</summary>
+<div><table><thead><tr><th>Hz</th><th>Before</th><th>Repeat</th><th>After</th></tr></thead><tbody><tr><td>20–40</td><td>0.600</td><td>0.608</td><td>0.200</td></tr><tr><td>40–80</td><td>0.600</td><td>0.608</td><td>0.200</td></tr><tr><td>80–160</td><td>0.600</td><td>0.608</td><td>0.200</td></tr></tbody></table></div>
+</details>
+<details open><summary>P03</summary>
+<div><table><thead><tr><th>Hz</th><th>Before</th><th>Repeat</th><th>After</th></tr></thead><tbody><tr><td>20–40</td><td>0.600</td><td>0.608</td><td>0.200</td></tr><tr><td>40–80</td><td>0.600</td><td>0.608</td><td>0.200</td></tr><tr><td>80–160</td><td>0.600</td><td>0.608</td><td>0.200</td></tr></tbody></table></div>
+</details>
+<footer>Audibility unknown. No approval for filters or measurement.<br>Abschluss.json · SHA-256 c43a16102df272fe6c70bfe27f9fb77bc513114316a16e22a5a746c5758f2749</footer></body></html>
