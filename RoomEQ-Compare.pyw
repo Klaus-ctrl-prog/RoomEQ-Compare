@@ -1,4 +1,4 @@
-"""RoomEQ Compare · Local folder picker. No service or unattended startup."""
+"""RoomEQ-Compare · Local folder picker. No service or unattended startup."""
 import os
 from pathlib import Path
 import queue
@@ -78,7 +78,7 @@ def main():
     root = tk.Tk()
     root.withdraw()
     tkfarben.apply(root, farben.palette())
-    root.title("RoomEQ Compare")
+    root.title("RoomEQ-Compare")
     status = tk.StringVar(value="Beispiel starten oder Ordner wählen / Run Demo or choose a folder")
     files = tk.StringVar()
     q = queue.Queue()
@@ -89,7 +89,7 @@ def main():
     ablage = Path(os.getenv("LOCALAPPDATA") or Path.home()) / "RoomEQ-Compare"
     frame = ttk.Frame(root, padding=20)
     frame.pack(fill="both", expand=True)
-    ttk.Label(frame, text="RoomEQ Compare", font=("Segoe UI", 21, "bold")).pack(anchor="w")
+    ttk.Label(frame, text="RoomEQ-Compare", font=("Segoe UI", 21, "bold")).pack(anchor="w")
     ttk.Label(frame, text="10 s · max. 360 Prüfungen / checks · 1 h · 2 gleiche Fehler stoppen / two identical errors stop").pack(anchor="w", pady=8)
     ttk.Label(frame, text="Für Messungen getrennten Beleg wählen. Übung nur mit künstlichen Daten.\nSelect independent receipt for measurements. Practice uses artificial data only.").pack(anchor="w")
     zeile = ttk.Frame(frame)

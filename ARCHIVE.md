@@ -1,8 +1,8 @@
 # Drei Archive · Three archives
 
-Die Zusatzfunktion liest lokale Arbeitskopien. Sie setzt ein installiertes, kompatibles Spatial-Analyzer mit REW-Archiv-1 voraus. Geprüft wurden künstliche Archive. Die Anwendung ist auf den Aufbau mit L am Fenster und R zum Flur beschränkt. Der spätere Erzeuger einer bestätigten Freigabe fehlt noch.
+Die Zusatzfunktion liest lokale Arbeitskopien. Der integrierte Leser für REW-Archiv-1 benötigt nur Python 3.12. Er unterstützt nur Manifestversion 2 und das Profil **wohnzimmer** mit P01 bis P07. Geprüft wurden künstliche Archive. Die Anwendung ist auf den Aufbau mit L am Fenster und R zum Flur beschränkt. Der spätere Erzeuger einer bestätigten Freigabe fehlt noch.
 
-The optional importer reads local working copies through a compatible installed Spatial-Analyzer with REW-Archiv-1. Testing used synthetic archives. This setup requires L by the window and R facing the hall. An upstream tool to issue a verified comparison receipt is still needed.
+The built-in REW-Archiv-1 reader uses local copies and Python 3.12 only. It supports manifest version 2 and the **wohnzimmer** profile with P01 to P07. Testing used synthetic archives. This setup requires L by the window and R facing the hall. An upstream tool to issue a verified comparison receipt is still needed.
 
 Im Ordner über RoomEQ-Compare starten. / Run from the parent of RoomEQ-Compare.
 
@@ -48,3 +48,5 @@ The report lists expected clipping and aba_drift warnings. Other warnings, error
 Fehlt die Bestätigung des Aufbaus im geprüften Plan und verlangt ein fehlender KEF-Wert eine Entscheidung, bietet das Fenster die Bestätigung für genau diesen Datenstand an. Nur nach eigener Kontrolle am Gerät wählen. Die Entscheidung gilt ausschließlich für diese Prüfung, wird im Ergebnis unter Stand.json dokumentiert und ändert die Vorgabe nicht. Ein ausdrückliches Nein oder ein Widerspruch sperrt weiterhin. Die Kommandozeile verlangt die Bestätigung im Plan.
 
 If the checked plan contains no setup decision and a KEF value is missing, the window can record an explicit confirmation for the current evidence only. Check the physical setup first. Stand.json records the decision outside the unchanged source. An explicit refusal or conflicting evidence still blocks processing. The command line still requires confirmation in the plan.
+
+[Herkunft und Grenzen des Lesers · Reader sources and limits](HERKUNFT.md)

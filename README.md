@@ -1,9 +1,9 @@
-# RoomEQ Compare 0.1.0
-[Herunterladen · RoomEQ-Compare-0.1.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.1.0/RoomEQ-Compare-0.1.0.zip)
+# 4. RoomEQ-Compare 0.2.0
+[Herunterladen · RoomEQ-Compare-0.2.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.2.0/RoomEQ-Compare-0.2.0.zip)
 
-[English](README.en.md) · [Änderungen](CHANGELOG.md) · [MIT](LICENSE)
+[English](README.en.md) · [Änderungen](CHANGELOG.md) · [MIT](LICENSE) · [Sicherheit](SECURITY.md) · [Rückmeldung](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/issues/new?template=feedback-de.yml)
 
-Wie nah liegen der linke und der rechte Kanal am gewählten Ziel? RoomEQ Compare zeigt den Fehler vor und nach einer Änderung am Hauptplatz und an den anderen Plätzen. Ob der Unterschied hörbar ist, bleibt offen.
+Wie nah liegen der linke und der rechte Kanal am gewählten Ziel? RoomEQ-Compare zeigt den Fehler vor und nach einer Änderung am Hauptplatz und an den anderen Plätzen. Ob der Unterschied hörbar ist, bleibt offen.
 
 ## Beispiel ohne Installation ansehen
 
@@ -54,7 +54,7 @@ Auf jeder Druckseite steht **UNGEPRÜFT**. Das Mittel von 500 bis 2000 Hz gewich
 **Für diesen Weg reichen zwei REW-Texte nicht.** Es gibt keinen direkten MDAT-Import. Der kalibrierte Durchlauf mit echten Geräten steht aus. Compare prüft Dateien, startet kein REW, spielt keinen Ton und überträgt keine Filter.
 
 - **Abgeschlossener Vergleich**. Der Eingangsordner enthält Abschluss.json, L, R und Seiten. Eine unabhängig bestätigte Textdatei außerhalb des Eingangs enthält nur die SHA-256 von Abschluss.json. Dieser Weg benötigt kein Spatial. Bei unklarem Stand die Quelle und den Beleg prüfen. Den Beleg niemals aus den fraglichen Dateien selbst ableiten.
-- **[Drei Archive](ARCHIVE.md)**. Der optionale Import braucht ein kompatibles Spatial-Analyzer mit REW-Archiv-1, einen passenden Kanaltest und eine unabhängig geprüfte Vorgabe zu Reihenfolge, Aufbau, Ziel und Filtern. Ein Werkzeug zur Ausgabe dieser Freigabe fehlt noch.
+- **[Drei Archive](ARCHIVE.md)**. Compare liest REW-Archiv-1 ohne Spatial-Installation. Unterstützt wird nur das Profil **wohnzimmer** mit P01 bis P07, L am Fenster und R zum Flur. Andere Profile oder unbelegte Rollen stoppen die Auswertung. Eine unabhängig geprüfte Vorgabe zu Reihenfolge, Aufbau, Ziel und Filtern bleibt erforderlich. Das Werkzeug zum Erstellen dieser Freigabe fehlt noch.
 
 Für den abgeschlossenen Vergleich lässt sich alternativ dieser Befehl im übergeordneten Ordner verwenden. **Ergebnis** und **Beleg.txt** müssen dort vorliegen.
 

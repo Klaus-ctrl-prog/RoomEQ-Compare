@@ -105,7 +105,7 @@ def herkunft(manifest, uebung, *, plan_status=None):
 def kalibrierung(cal, kette, meta):
     """Check archived fields without reading a local path supplied by a measurement."""
     from pathlib import PurePosixPath, PureWindowsPath
-    from spatial_analyzer import mic_calibration as mic
+    import messkette as mic
     mic.validate(cal)
     key, path = mic._input(kette)
     typ = PureWindowsPath if PureWindowsPath(path).is_absolute() else PurePosixPath
@@ -182,8 +182,10 @@ def hinweise(belege):
 
 
 def aus_archiv(plan, wurzel, ziel, *, uebung=False):
-    from spatial_analyzer import rew_archiv as rw, rew_import as ri
-    from spatial_analyzer.guided_session import (
+    import archiv as rw
+    import messmanifest as ri
+    from messkette import (
+        _role_error,
         chain_field_status, KEF_EXPECTED_KEYS, _CHAIN_COMPARE_KEYS, _review_finding,
     )
     bekannte_werte = {}
@@ -213,7 +215,7 @@ def aus_archiv(plan, wurzel, ziel, *, uebung=False):
                 continue
             ok(uid not in gesehen and (ort,ch) not in daten, "Messung doppelt")
             gesehen.add(uid)
-            ok(not ri._role_error(e, ch, archiv.manifest.get("block")), "Kanalrolle unklar")
+            ok(not _role_error(e, ch, archiv.manifest.get("block")), "Kanalrolle unklar")
             ident = e["rew_provenance"]["identitaet"]
             ok(ident["ir_sha256"] and ident["date"], "Impuls oder Messdatum fehlt")
             warnungen = qualitaet(e, _review_finding)
