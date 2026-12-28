@@ -36,7 +36,7 @@ def zeichnen(en):
         out.append(f'<text x="{x}" y="{y}" font-family="Segoe UI,Arial,sans-serif" '
                    f'font-size="{size}" fill="{p[farbe]}">{escape(s)}</text>')
 
-    text(27,32,"RoomEQ Compare    /    " + t("SYNTHETISCH", "SYNTHETIC"),15,"main")
+    text(27,32,"RoomEQ-Compare    /    " + t("SYNTHETISCH", "SYNTHETIC"),15,"main")
     text(27,66,title,24)
     for i, (ch, phase, wert) in enumerate(zeilen):
         y = 106 + 41*i

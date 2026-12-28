@@ -1,9 +1,9 @@
-# RoomEQ Compare 0.1.0
-[Download · RoomEQ-Compare-0.1.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.1.0/RoomEQ-Compare-0.1.0.zip)
+# 4. RoomEQ-Compare 0.2.0
+[Download · RoomEQ-Compare-0.2.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.2.0/RoomEQ-Compare-0.2.0.zip)
 
-[Deutsch](README.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE)
+[Deutsch](README.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE) · [Security](SECURITY.md) · [Feedback](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/issues/new?template=feedback-en.yml)
 
-How close is each channel to your target? RoomEQ Compare shows the error before and after a change at the main seat and at other positions. Whether the difference is audible remains an open question.
+How close is each channel to your target? RoomEQ-Compare shows the error before and after a change at the main seat and at other positions. Whether the difference is audible remains an open question.
 
 ## View the example without installing software
 
@@ -54,7 +54,7 @@ Every printed page carries **UNVERIFIED**. The mean from 500 to 2000 Hz weights 
 **Two REW texts are insufficient for this workflow.** There is no direct MDAT import. A calibrated run with real hardware is still pending. Compare checks files. It does not start REW, play audio or send filters to devices.
 
 - **Completed comparison**. The input folder contains Abschluss.json, L, R and Seiten. An independently verified text file outside the input contains only the SHA-256 digest of Abschluss.json. This works without Spatial. If the result is unclear, check the source and the receipt. Never derive a new receipt from disputed files.
-- **[Three archives](ARCHIVE.md)**. The optional importer requires a compatible Spatial-Analyzer with REW-Archiv-1, a matching channel check and independently verified instructions covering order, setup, target and filters. A tool for issuing these instructions is still pending.
+- **[Three archives](ARCHIVE.md)**. Compare reads REW-Archiv-1 without a Spatial installation. Only the **wohnzimmer** profile is supported, with P01 to P07, L by the window and R facing the hall. Other profiles or unverified roles stop the comparison. Independently verified instructions covering order, setup, target and filters are still required. A tool to issue this receipt is pending.
 
 For a completed comparison you can also use the following command from the parent directory containing **Results** and **Receipt.txt**.
 

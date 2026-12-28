@@ -60,9 +60,9 @@ def seite(ordner, index, h, en):
     out = ['<!doctype html><html lang="' + t("de", "en") + '"><head><meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width,initial-scale=1">',
            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">',
-           "<title>RoomEQ Compare · " + art + "</title><style>" + farbenliste(farben.DARK) + CSS +
+           "<title>RoomEQ-Compare · " + art + "</title><style>" + farbenliste(farben.DARK) + CSS +
            "@media print{" + farbenliste(farben.PAPER) + "}</style></head><body>",
-           "<header>RoomEQ Compare &nbsp; / &nbsp; 0.1.0</header><h1>" + titel + "</h1>",
+           "<header>RoomEQ-Compare &nbsp; / &nbsp; 0.2.0</header><h1>" + titel + "</h1>",
            "<strong>" + art + "</strong>"]
     for line in seiten.messhinweise(index, en):
         out.append("<p>" + escape(line) + "</p>")

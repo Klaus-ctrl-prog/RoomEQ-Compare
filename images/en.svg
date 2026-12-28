@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" role="img">
 <title>Main seat target error</title>
 <rect width="720" height="312" rx="12" fill="#10232c"/>
-<text x="27" y="32" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#7fbfae">RoomEQ Compare    /    SYNTHETIC</text>
+<text x="27" y="32" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#7fbfae">RoomEQ-Compare    /    SYNTHETIC</text>
 <text x="27" y="66" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#d5dee3">Main seat target error</text>
 <text x="27" y="106" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#d5dee3">L    Before</text>
 <rect x="154" y="93" width="390.00" height="14" rx="4" fill="#d4b7f8"/>

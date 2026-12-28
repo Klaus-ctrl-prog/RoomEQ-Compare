@@ -1,0 +1,48 @@
+name: RoomEQ-Compare feedback
+description: Example, text comparison, archive import or report
+body:
+- type: markdown
+  attributes:
+    value: This form is public. Please use only the built-in example. Omit names, file paths, device IDs
+      and measurement data. Keep screenshots, logs and files private. For security concerns follow [SECURITY.md](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/blob/main/SECURITY.md).
+- type: input
+  id: versions
+  attributes:
+    label: Which versions are you using?
+    description: RoomEQ-Compare, Windows and Python if known. Omit computer names.
+  validations:
+    required: true
+- type: dropdown
+  id: stage
+  attributes:
+    label: Which step?
+    options:
+    - Extraction or startup
+    - Example report
+    - Two REW text files
+    - Three archives or receipt
+    - Language, display or printing
+    - Something else
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: What did you try?
+    description: For example, I ran the built-in example and opened the English report.
+  validations:
+    required: true
+- type: textarea
+  id: outcome
+  attributes:
+    label: What did you expect and what happened?
+    description: Successful runs are useful too. If something went wrong, tell us the last step you saw.
+  validations:
+    required: true
+- type: input
+  id: message
+  attributes:
+    label: Short message with personal details removed
+    description: Optional. For display issues, include the language and Windows scaling.
+  validations:
+    required: false

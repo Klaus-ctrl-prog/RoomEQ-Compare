@@ -151,9 +151,9 @@ def render(pair, en):
     out = [f'<!doctype html><html lang="{t("de", "en")}"><head><meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width,initial-scale=1">',
            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">',
-           f"<title>{label} · RoomEQ Compare</title><style>", farbenliste(farben.DARK), STYLE, printed,
+           f"<title>{label} · RoomEQ-Compare</title><style>", farbenliste(farben.DARK), STYLE, printed,
            "@media print{" + farbenliste(farben.PAPER) + "}</style></head><body>",
-           f"<header><strong>{label}</strong><span>RoomEQ Compare · 0.1.0</span></header>",
+           f"<header><strong>{label}</strong><span>RoomEQ-Compare · 0.2.0</span></header>",
            f"<h1>{title}</h1><p>{reader_status(en)} " +
            t("Ein Platz, ein Kanal.", "One seat, one channel.") + "</p>"]
     if "synthetic" in a.meta or "synthetic" in b.meta:

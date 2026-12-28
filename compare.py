@@ -1,4 +1,4 @@
-"""RoomEQ Compare · Offline result sheet and optional REW archive importer."""
+"""RoomEQ-Compare · Offline result sheet and optional REW archive importer."""
 import argparse
 import hashlib
 from pathlib import Path
@@ -70,7 +70,7 @@ def zuordnen(ordner, plan):
         # when the externally verified archive digest is available.
         lauf = beleg.get("lauf")
         if "lauf" not in beleg:
-            from spatial_analyzer.rew_archiv import Archiv
+            from archiv import Archiv
             for datei in pfad.iterdir():
                 lokal(datei)
             lauf = Archiv(pfad, beleg["sha256"]).manifest["run_id"]
@@ -179,7 +179,7 @@ def main():
         print("SYNTHETISCH / SYNTHETIC" if probe else "Nachmessung / Follow-up",
               a.output / "RoomEQ-Compare.html")
     except ImportError:
-        p.exit(2, "Archivimport benötigt Spatial mit REW-Archiv-1 / Install Spatial with REW-Archiv-1 for import.\n")
+        p.exit(2, "Programmdateien prüfen / Check the extracted program files.\n")
     except (OSError, ValueError, RuntimeError, KeyError, IndexError, TypeError, AttributeError,
             OverflowError, RecursionError) as exc:
         p.exit(2, f"Offen / No result · {exc}\n")

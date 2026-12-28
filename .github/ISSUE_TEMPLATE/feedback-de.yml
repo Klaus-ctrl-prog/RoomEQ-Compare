@@ -1,0 +1,49 @@
+name: Rückmeldung zu RoomEQ-Compare
+description: Beispiel, Textvergleich, Archivimport oder Bericht
+body:
+- type: markdown
+  attributes:
+    value: Dieses Formular ist öffentlich. Bitte nutze nur das eingebaute Beispiel. Lass Namen, Dateipfade,
+      Gerätekennungen und Messdaten weg. Hänge keine Bilder, Protokolle oder Dateien an. Für Sicherheitsprobleme
+      gilt [SECURITY.md](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/blob/main/SECURITY.md).
+- type: input
+  id: versions
+  attributes:
+    label: Welche Versionen nutzt du?
+    description: RoomEQ-Compare, Windows und falls bekannt Python. Bitte keine Rechnernamen.
+  validations:
+    required: true
+- type: dropdown
+  id: stage
+  attributes:
+    label: An welcher Stelle?
+    options:
+    - Entpacken oder Start
+    - Beispielbericht
+    - Zwei REW-Texte
+    - Drei Archive oder Beleg
+    - Sprache, Anzeige oder Druck
+    - Etwas anderes
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Was hast du ausprobiert?
+    description: Zum Beispiel das eingebaute Beispiel aufgerufen und den englischen Bericht geöffnet.
+  validations:
+    required: true
+- type: textarea
+  id: outcome
+  attributes:
+    label: Was hast du erwartet und was ist passiert?
+    description: Bitte nenne den letzten sichtbaren Schritt. Auch eine erfolgreiche Prüfung hilft.
+  validations:
+    required: true
+- type: input
+  id: message
+  attributes:
+    label: Kurzer Wortlaut einer Meldung ohne persönliche Angaben
+    description: Optional. Bei einem Darstellungsproblem helfen Sprache und Windows-Skalierung.
+  validations:
+    required: false
