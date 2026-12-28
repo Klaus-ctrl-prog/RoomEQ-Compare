@@ -1,2 +1,6 @@
+# Keep clones and git archive byte-identical on Windows and Unix.
+* text=auto eol=lf
+# Preserve the original licence and fixtures, including their mixed line endings.
+LICENSE -text
 Beispiel/** -text
 Berichte/*.html -text
