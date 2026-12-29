@@ -13,6 +13,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Install and verify NumPy for optional tests
+        shell: pwsh
+        run: |
+          python -I -m pip install --only-binary=:all: numpy==2.5.5
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I -B -c "import numpy; print('NumPy', numpy.__version__)"
       - name: Test committed tree and build local reports
         shell: pwsh
         run: |
