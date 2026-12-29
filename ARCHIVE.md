@@ -1,8 +1,8 @@
 # Drei Archive · Three archives
 
-Die Zusatzfunktion liest lokale Arbeitskopien. Der integrierte Leser für REW-Archiv-1 benötigt nur Python 3.12. Er unterstützt nur Manifestversion 2 und das Profil **wohnzimmer** mit P01 bis P07. Geprüft wurden künstliche Archive. Die Anwendung ist auf den Aufbau mit L am Fenster und R zum Flur beschränkt. Der spätere Erzeuger einer bestätigten Freigabe fehlt noch.
+Die Zusatzfunktion liest lokale Arbeitskopien. Der integrierte Leser für REW-Archiv-1 benötigt nur Python 3.12. Er unterstützt nur Manifestversion 2 und das Profil **wohnzimmer** mit P01 bis P07. Geprüft wurden künstliche Archive. Die Anwendung ist auf den Aufbau mit L am Fenster und R zum Flur beschränkt. Der neue [Prüfkern für Aufnahmebelege](UEBERGABE.md) prüft getrennte Plan- und Aufnahmedateien. Im Fenster dafür **Drei Reihen** wählen. Die Übergabe aus Plan steht aus. Der folgende Aufruf verwendet das bisherige Format.
 
-The built-in REW-Archiv-1 reader uses local copies and Python 3.12 only. It supports manifest version 2 and the **wohnzimmer** profile with P01 to P07. Testing used synthetic archives. This setup requires L by the window and R facing the hall. An upstream tool to issue a verified comparison receipt is still needed.
+The built-in REW-Archiv-1 reader uses local copies and Python 3.12 only. It supports manifest version 2 and the **wohnzimmer** profile with P01 to P07. Testing used synthetic archives. This setup requires L by the window and R facing the hall. The new evidence checker uses a separate format. Choose **Three runs** in the window. Plan integration is pending. The command below uses the existing format.
 
 Im Ordner über RoomEQ-Compare starten. / Run from the parent of RoomEQ-Compare.
 

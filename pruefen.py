@@ -42,7 +42,7 @@ def main():
         report = (dest / lang / "RoomEQ-Compare.html").read_bytes()
         if report != payload["Berichte/" + lang + ".html"]:
             raise ValueError("Example report does not match the input: " + lang)
-    archive = dest / "RoomEQ-Compare-0.2.0.zip"
+    archive = dest / "RoomEQ-Compare-0.3.0.zip"
     with zipfile.ZipFile(archive, "x") as z:
         for n, data in payload.items():
             info = zipfile.ZipInfo("RoomEQ-Compare/" + n)

@@ -13,6 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import compare
 import fenster
 import beobachten
+import belegfenster
+import hoerfenster
+import projektfenster
 import schleife
 import farben
 import tkfarben
@@ -89,7 +92,7 @@ def main():
     ablage = Path(os.getenv("LOCALAPPDATA") or Path.home()) / "RoomEQ-Compare"
     frame = ttk.Frame(root, padding=20)
     frame.pack(fill="both", expand=True)
-    ttk.Label(frame, text="RoomEQ-Compare", font=("Segoe UI", 21, "bold")).pack(anchor="w")
+    ttk.Label(frame, text="4. RoomEQ-Compare", font=("Segoe UI", 21, "bold")).pack(anchor="w")
     ttk.Label(frame, text="10 s · max. 360 Prüfungen / checks · 1 h · 2 gleiche Fehler stoppen / two identical errors stop").pack(anchor="w", pady=8)
     ttk.Label(frame, text="Für Messungen getrennten Beleg wählen. Übung nur mit künstlichen Daten.\nSelect independent receipt for measurements. Practice uses artificial data only.").pack(anchor="w")
     zeile = ttk.Frame(frame)
@@ -170,6 +173,12 @@ def main():
 
     view = textfenster.Vorschau(root, frame, ablage, stopp, en, bericht_oeffnen)
 
+    reihen = belegfenster.Ansicht(root, frame, ablage, stopp, uebung, en, bericht_oeffnen)
+
+    hoeren = hoerfenster.Ansicht(root, frame, ablage, en, bericht_oeffnen)
+
+    projekte = projektfenster.Ansicht(root, frame, ablage, en, bericht_oeffnen)
+
     def tick():
         nonlocal task
         while not q.empty():
@@ -192,7 +201,7 @@ def main():
                                    command=lambda b=bericht: bericht_oeffnen(b[0], b[1], status, wahl))
                 else:
                     show.configure(state="disabled")
-        if closing and task is None and not view.running:
+        if closing and task is None and not view.running and not reihen.running and not hoeren.running and not projekte.running:
             root.destroy()
         else:
             root.after(100, tick)
@@ -206,12 +215,32 @@ def main():
     ttk.Label(frame, textvariable=files).pack(anchor="w")
     row = ttk.Frame(frame)
     row.pack(anchor="w", pady=10)
-    buttons += [ttk.Button(row, text="REW-Texte / REW files", command=view.enter),
+    buttons += [ttk.Button(row, text="Drei Reihen / Three runs", command=reihen.enter),
+                ttk.Button(row, text="REW-Texte / REW files", command=view.enter),
                 ttk.Button(row, text="Start", command=start),
                 ttk.Button(row, text="Beispiel / Demo", command=lambda: start(True))]
     stop = ttk.Button(row, text="Stopp / Stop", command=stopp.set, state="disabled", style="Stop.TButton")
-    for w in [*buttons[-3:], stop]:
+    for w in [*buttons[-4:], stop]:
         w.pack(side="left", padx=4)
+    def zeit():
+        try:
+            import zeitansicht
+            zeitansicht.oeffnen(root)
+        except (ImportError, OSError, ValueError, tk.TclError):
+            status.set("Zeitansicht fehlt oder ist nicht verfügbar / Waveform view unavailable")
+
+    extras = ttk.Frame(frame)
+    extras.pack(anchor="w")
+    zeitstart = ttk.Button(extras, text="6. Zeitverlauf / Waveforms", command=zeit)
+    zeitstart.pack(side="right", padx=4)
+    buttons.append(zeitstart)
+    hoerstart = ttk.Button(extras, text="Hörvergleich · Übung / Listening practice", command=hoeren.enter)
+    hoerstart.pack(side="left", padx=4)
+    buttons.append(hoerstart)
+    projektstart = ttk.Button(frame, text="Player-Projekt auswerten / Analyse Player project",
+                              command=projekte.enter)
+    projektstart.pack(anchor="w", padx=4, pady=3)
+    buttons.append(projektstart)
     ttk.Label(frame, textvariable=status, wraplength=520).pack(anchor="w", pady=8)
     yes = ttk.Button(frame, text="Aufbau am Gerät geprüft / Setup verified at device", state="disabled")
     yes.pack(anchor="w", pady=4)

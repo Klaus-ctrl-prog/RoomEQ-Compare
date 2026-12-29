@@ -53,7 +53,11 @@ def zuordnen(ordner, plan):
                 raise ValueError("Archiv doppelt / Duplicate archive")
             kandidaten[sha] = pfad
     if len(kandidaten) != 3:
-        raise ValueError("Genau drei Archivordner erforderlich / Need exactly three archive folders")
+        raise ValueError(
+            "Genau drei Archivordner erforderlich. Einzeltexte reichen für die Kurvenvorschau. "
+            "Hier braucht es Vorher, Wiederholung und Nachher. / Need exactly three archive folders "
+            "for before, repeat and after. Use REW files to preview individual curves."
+        )
     if not plan:
         raise ValueError("Drei Archive gefunden. Getrennt geprüfte Vorgabe für Rollen, Ziel, "
                          "Aufbau und Filter fehlt / Three archives found. Need verified roles, "
@@ -158,6 +162,19 @@ def starten(quelle, ziel, *, freigabe=None, sha256=None, uebung=False, en=False,
 
 
 def main():
+    if sys.argv[1:2] == ["laeufe"]:
+        try:
+            import laeufe
+        except ImportError:
+            print("NumPy oder Programmdateien fehlen / Check NumPy and the program files.", file=sys.stderr)
+            raise SystemExit(2)
+        raise SystemExit(laeufe.main(sys.argv[2:]))
+    if sys.argv[1:2] == ["kampagne"]:
+        import kampagne
+        raise SystemExit(kampagne.main(sys.argv[2:]))
+    if sys.argv[1:2] == ["import-rew"]:
+        import import_rew
+        raise SystemExit(import_rew.main(sys.argv[2:]))
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", nargs="?", type=Path)
     p.add_argument("-o", "--output", required=True, type=Path)

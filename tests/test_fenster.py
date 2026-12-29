@@ -44,4 +44,7 @@ class Fenster(unittest.TestCase):
               patch.object(root, "mainloop", side_effect=layout)):
             main()
             show.assert_called_once_with()
+        # The main loop was mocked. Do not leave Tk timers for the next window.
+        for timer in root.tk.call("after", "info"):
+            root.after_cancel(timer)
         self.assertEqual(seen, [True])

@@ -1,9 +1,25 @@
-# 4. RoomEQ-Compare 0.2.0
-[Herunterladen · RoomEQ-Compare-0.2.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.2.0/RoomEQ-Compare-0.2.0.zip)
+# 4. RoomEQ-Compare 0.3.0
+[Herunterladen · RoomEQ-Compare-0.3.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.3.0/RoomEQ-Compare-0.3.0.zip)
 
 [English](README.en.md) · [Änderungen](CHANGELOG.md) · [MIT](LICENSE) · [Sicherheit](SECURITY.md) · [Rückmeldung](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/issues/new?template=feedback-de.yml)
 
+**Vorabversion vom 29.12.2026** · Für den ersten Blick genügt [der Beispielbericht](Berichte/de.html) in Brave. Das Player-Projekt und der Hörvergleich nutzen künstliche Daten. Die Prüfung mit echten Messreihen am Hörplatz steht noch aus. Das Programm startet weder Aufnahme noch Wiedergabe.
+
+[Klirr aus Dateien](KLIRR.md) · 0.3.0 zeigt getrennte Rohwerte. Die Wertung bleibt offen.
+
 Wie nah liegen der linke und der rechte Kanal am gewählten Ziel? RoomEQ-Compare zeigt den Fehler vor und nach einer Änderung am Hauptplatz und an den anderen Plätzen. Ob der Unterschied hörbar ist, bleibt offen.
+
+## Zeitverlauf ansehen
+
+**6. Zeitverlauf** öffnet die [lokale Ansicht](ZEITVERLAUF.md). Die Beispiele **Einmal**, **In beiden** und **Ohne** zeigen, wie sich ein Fremdton auf die Differenz auswirkt. Eine gemeinsame Störung kann in der Differenz verschwinden. **IR 5 ms** und **IR 50 ms** markieren zwei Fenster derselben Impulsantwort. **Zwei WAVs** zeigt zwei verschiedene lokale PCM-Aufnahmen ab Dateianfang. Wähle Dateien mit gleicher Dauer, Abtastrate und Kanalzahl, jeweils höchstens 24 MiB. Bei Abbruch bleibt die Ansicht erhalten. Bei ungültiger Auswahl verschwinden die Kurven. Ohne Beleg für Zeit und Messaufbau bleibt die Wertung offen. Es wird kein Ton ausgegeben. **5. Abklingen** bleibt für die Bewertung gesperrt.
+
+## Projekt aus dem Player auswerten
+
+Öffne **RoomEQ-Compare.pyw** und wähle **Player-Projekt auswerten**. Bei genau einem passenden Projekt ist es schon ausgewählt. Gibt es mehrere, wähle nach Name und Datum. Klicke auf **Auswerten**, danach auf **Bericht öffnen**.
+
+Der Bericht zeigt A und gegebenenfalls B jeweils gegenüber dem unveränderten Stand. Oben stehen je Kanal der Grund, der Hauptplatz und der Platz mit der ungünstigsten Änderung. Darunter stehen alle Einzelwerte. Kleinere Zielfehler sind günstiger. Die frühere FilterCheck-Warnung und die Compare-Rechengrenze beruhen auf verschiedenen Verfahren. Die angezeigten Werte sind keine Hörschwellen.
+
+Die Rechenprobe ordnet die übrigen Plätze der Gruppe nah zu. Links und rechts, Fenster und Flur sowie die Wiederholung mit 0,03 dB Versatz sind simuliert. Es liegen keine Messaufnahmen oder Hörurteile vor. Ein veralteter Schritt muss im zugehörigen Modul neu gerechnet werden. Prüfsummen erkennen versehentliche Änderungen, können aber keine Fälschung ausschließen. Alle anderen Vergleiche funktionieren unabhängig von den übrigen Modulen.
 
 ## Beispiel ohne Installation ansehen
 
@@ -14,6 +30,8 @@ Wie nah liegen der linke und der rechte Kanal am gewählten Ziel? RoomEQ-Compare
 ![Am Hauptplatz sinkt der Zielfehler links um 2 dB und rechts um 1,6 dB.](images/de.svg)
 
 Das Beispiel nutzt drei künstliche Plätze und vier Frequenzen von 20 bis 160 Hz. Die Rechengrenze beträgt hier 0,1 dB. Unter den Kanälen stehen die Unterschiede zwischen links und rechts je Frequenzband. Sie gehen nicht ins Urteil ein. Ein Strich oder ein fehlendes Band bedeutet, dass Daten fehlen. Zum Drucken wechselt die Seite auf hellen Grund.
+
+**Neu in 0.3.0** · [Hörvergleich ohne Ton üben](HOEREN.md). Zwei oder drei Fassungen verdeckt wählen und getrennt auflösen. Optional prüft der Player künstliche Kopien auf gleiche Lautheit.
 
 ## Beispiel selbst berechnen
 
@@ -49,11 +67,24 @@ Bei gleichem Raster, gleicher bekannter Glättung und passenden Pegelangaben zei
 
 Auf jeder Druckseite steht **UNGEPRÜFT**. Das Mittel von 500 bis 2000 Hz gewichtet beide Oktaven gleich. Bei Lücken über 1/6 Oktave oder unvollständiger Abdeckung bleibt es offen. Ab 1 dB Betrag weist die Seite auf eine mögliche Lautstärkeänderung hin. Es gibt keine automatische Angleichung oder Aussage zur Hörbarkeit.
 
+## Drei Reihen aus einer Planübergabe
+
+Der neue Weg ist mit künstlichen Daten geprüft. Die automatische Übergabe aus Plan steht noch aus. Ältere Vorgaben und Textpaare bleiben auf den bisherigen Wegen.
+
+1. **Drei Reihen** öffnen. Nur bei künstlichen Daten **Übung** wählen.
+2. Für die Selbstprüfung **Reihen prüfen** wählen und den Ordner mit [Vergleichsplan, Aufnahme und den drei Archivordnern](UEBERGABE.md) öffnen. Compare prüft die Dateien und erstellt automatisch einen neuen Bericht. Fehlen ursprüngliche Plan- oder Archivprüfsummen, stehen die betroffenen Reihen oben im Bericht.
+3. Bei technisch nicht auslesbarer Anwendung zeigt Compare den Signalweg und die Filter je Kanal. Nur bei bekanntem Aufbau bestätigen. **Nein**, **Ungeklärt** oder Abbrechen lassen die Auswertung offen. Ein Widerspruch sperrt sie in jedem Fall.
+4. Optional prüft eine zweite Person die Originale, die Rollen, die tatsächliche Anwendung und die erzeugte Freigabe. Sie übergibt ihre [Bestätigung](PRUEFUNG.md) getrennt. **Prüfstelle** wählen, die externe Pruefung.json öffnen und anschließend **Reihen prüfen**. Eine positive Entscheidung gilt nur für genau diesen Stand.
+5. **Gespeichert** öffnet nach erneuter Prüfung den vollständigen Berichtordner mit Stand.json. Er liegt unter dem lokalen Anwendungsordner **RoomEQ-Compare/Reihen**. Der Bericht dokumentiert den Stand bei Ausstellung. Spätere Änderungen und Widerrufe außerhalb der Kopie erkennt die Offline-Anzeige nicht. Vor erneuter Verwendung die aktuelle Prüfung heranziehen. Eine Weitergabe kann Prüfnamen und Messangaben offenlegen.
+
 ## Geprüfter Vergleich und Grenzen
 
 **Für diesen Weg reichen zwei REW-Texte nicht.** Es gibt keinen direkten MDAT-Import. Der kalibrierte Durchlauf mit echten Geräten steht aus. Compare prüft Dateien, startet kein REW, spielt keinen Ton und überträgt keine Filter.
 
 - **Abgeschlossener Vergleich**. Der Eingangsordner enthält Abschluss.json, L, R und Seiten. Eine unabhängig bestätigte Textdatei außerhalb des Eingangs enthält nur die SHA-256 von Abschluss.json. Dieser Weg benötigt kein Spatial. Bei unklarem Stand die Quelle und den Beleg prüfen. Den Beleg niemals aus den fraglichen Dateien selbst ableiten.
+- **[Zwei fertige Auswertungen](LAEUFE.md)**. Mit NumPy die Frequenzgänge vor und nach einer Änderung vergleichen. Links und rechts bleiben getrennt.
+- **[Zwei Kampagnen](KAMPAGNEN.md)**. Compare vergleicht zwei gespeicherte Kampagnenberichte ohne NumPy und zeigt Änderungen je Frequenzbereich. Ohne Nullvergleich bleibt offen, wie stark der erneute Aufbau das Ergebnis beeinflusst hat.
+- **[Ein Archiv einlesen](IMPORT.md)**. Der optionale Befehl `import-rew` erzeugt eine lokale JSON-Datei für die weitere Prüfung. Dafür wird NumPy benötigt. Es gibt keinen automatischen Download.
 - **[Drei Archive](ARCHIVE.md)**. Compare liest REW-Archiv-1 ohne Spatial-Installation. Unterstützt wird nur das Profil **wohnzimmer** mit P01 bis P07, L am Fenster und R zum Flur. Andere Profile oder unbelegte Rollen stoppen die Auswertung. Eine unabhängig geprüfte Vorgabe zu Reihenfolge, Aufbau, Ziel und Filtern bleibt erforderlich. Das Werkzeug zum Erstellen dieser Freigabe fehlt noch.
 
 Für den abgeschlossenen Vergleich lässt sich alternativ dieser Befehl im übergeordneten Ordner verwenden. **Ergebnis** und **Beleg.txt** müssen dort vorliegen.

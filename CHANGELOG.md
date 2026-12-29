@@ -1,5 +1,38 @@
 # RoomEQ-Compare
-[Download · RoomEQ-Compare-0.2.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.2.0/RoomEQ-Compare-0.2.0.zip)
+[Download · RoomEQ-Compare-0.3.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.3.0/RoomEQ-Compare-0.3.0.zip)
+
+## 0.3.0 · 2026-12-29 · Vorabversion / Preview
+
+- [6. Zeitverlauf](README.md) zeigt lokale WAVs und Modellbeispiele mit deutschen und englischen Hinweisen. Ohne Zeitbeleg bleibt die Bewertung offen.
+- [6. Waveforms](README.en.md) displays local WAV files and examples with German and English guidance. Timing must be verified before any assessment.
+
+- [Player-Projekt auswerten](README.md) mit künstlichen Kurven, kontrollierter Zuordnung, Hauptplatz und ungünstigster Änderung je Kanal. Kein Hörurteil und keine Gerätefreigabe.
+- [Analyse a Player project](README.en.md) using synthetic curves, checked assignments, the main seat and the least favourable change on each channel. No listening verdict or equipment approval.
+
+- Klirr zeigt je Frequenz und Ordnung einen Hinweis bei weniger als 20 dB Abstand zum Störpegel. Die Grenze gilt nur für die Rechenprobe.
+- A warning now identifies each harmonic less than 20 dB above the noise floor at a given frequency. This is a test threshold only.
+- [Klirr aus Dateien](KLIRR.md) getrennt und ohne REW lesen. Noch kein Vergleich zwischen Reihen.
+- Read local distortion files separately. No live access or comparison across runs.
+
+- Compare schützt die Spitzen der Vergleichskopien mit einer zweiten Schätzung und zusätzlicher gemeinsamer Absenkung.
+- Compare checks peaks with a second estimator and adds shared headroom to the comparison copies.
+- Optionale Pegelprobe für zwei oder drei künstliche Fassungen mit dem Player. Keine Wiedergabe oder Aufnahme.
+- Optional Player level check for two or three synthetic versions. No playback or recording.
+- [Hörvergleich](HOEREN.md) mit künstlichen Beispielen ohne Ton üben. Die Wahl bleibt bis zur gemeinsamen Auflösung verdeckt.
+- [Practise a listening comparison](HOEREN.md) with silent, synthetic examples. Choices stay hidden until all contributions are closed.
+- Drei Reihen im Fenster prüfen. Der Bericht zeigt die Prüfart, fehlende ursprüngliche Plannachweise und ausgelassene Messungen. Eine separate Bestätigung gilt nur für den geprüften Stand.
+- Check three runs in the window. Reports retain review level, missing pre-recording plan digests and excluded measurements. An external review applies to a single file set.
+
+- [Aufnahmebelege](UEBERGABE.md) für drei Reihen prüfen. Die neue Vorgabe ist zunächst nur selbst geprüft. Eine unabhängige Bestätigung erfolgt gesondert.
+- Check local recording evidence for three runs. The new instruction records a self-check. Independent confirmation is separate.
+
+- [Zwei fertige Auswertungen](LAEUFE.md) mit getrennten Kurven je Kanal, Moden und Hinweise zum Pegelabgleich.
+- Compare [two completed analyses](LAEUFE.md#two-completed-analyses) with separate channel curves, modes and alignment notes.
+- [Kampagnen](KAMPAGNEN.md) anhand zweier gespeicherter Berichte vergleichen, bei Bedarf mit Nullvergleich. Die Ordnersuche schlägt zwei Dateinamen vor. Für die Einzelrechnung aus gespeicherten Rohkurven gibt es eine separate Schnittstelle.
+- Compare two saved [campaign reports](KAMPAGNEN.md) with an optional baseline. Folder search suggests two filenames. A separate function evaluates stored raw curves.
+
+- [Ein Archiv einlesen](IMPORT.md) mit dem optionalen Befehl `import-rew`. Er prüft eine externe Archivprüfsumme und lokale Kalibrierkopien. Die bisherigen Vergleiche laufen weiterhin ohne NumPy.
+- [Import one archive](IMPORT.md) with the optional `import-rew` command. It checks an external archive digest and local calibration copies. Existing comparison modes still run without NumPy.
 
 ## 0.2.0 · Vorabversion / Preview
 

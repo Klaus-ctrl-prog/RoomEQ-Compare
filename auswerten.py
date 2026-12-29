@@ -30,7 +30,7 @@ def bericht(quelle, sha):
         if any(x.get("synthetisch", index["synthetisch"]) is not index["synthetisch"]
                for x in (plan, a, b)):
             raise ValueError("Herkunft in den Kanaldaten widersprüchlich")
-        if any(plan.get(k) != index.get(k) for k in ("herkunft_aus_plan", "kef_offen", "qc_hinweise", "zeit_offen")):
+        if any(plan.get(k) != index.get(k) for k in ("pruefart", "herkunft_aus_plan", "kef_offen", "qc_hinweise", "zeit_offen")):
             raise ValueError("Herkunft oder Hinweise im Kanalplan widersprüchlich")
         if norm != plan or plan["art"] != art or a["kanal"] != kanal or b["kanal"] != kanal:
             raise ValueError("Kanal, Herkunft oder Plan widersprüchlich")
@@ -55,7 +55,7 @@ def bericht(quelle, sha):
             raise ValueError("Umgeleiteter Ortsordner")
         h = dateien["Seiten/"+ort]
         paar = endergebnis.lesen(pfad / "Paar.json", h)
-        if any(paar.get(k) != index.get(k) for k in ("herkunft_aus_plan", "kef_offen", "qc_hinweise", "zeit_offen")):
+        if any(paar.get(k) != index.get(k) for k in ("pruefart", "herkunft_aus_plan", "kef_offen", "qc_hinweise", "zeit_offen")):
             raise ValueError("Herkunft oder Hinweise im Seitenplan widersprüchlich")
         if paar["ort"] != ort or paar["synthetisch"] is not index["synthetisch"]:
             raise ValueError("Ort oder Herkunft der Seitenanzeige weicht ab")

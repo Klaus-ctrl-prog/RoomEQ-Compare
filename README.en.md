@@ -1,9 +1,25 @@
-# 4. RoomEQ-Compare 0.2.0
-[Download · RoomEQ-Compare-0.2.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.2.0/RoomEQ-Compare-0.2.0.zip)
+# 4. RoomEQ-Compare 0.3.0
+[Download · RoomEQ-Compare-0.3.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.3.0/RoomEQ-Compare-0.3.0.zip)
 
 [Deutsch](README.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE) · [Security](SECURITY.md) · [Feedback](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/issues/new?template=feedback-en.yml)
 
+**Preview dated 29 December 2026** · Open the [sample report](Berichte/en.html) in Brave to get started. The Player project and listening exercise use synthetic data. Validation with real measurements at the listening position is still pending. The program starts neither recording nor playback.
+
+[Distortion from files](KLIRR.md) · 0.3.0 shows unlinked raw readings. No verdict yet.
+
 How close is each channel to your target? RoomEQ-Compare shows the error before and after a change at the main seat and at other positions. Whether the difference is audible remains an open question.
+
+## View waveforms
+
+**6. Waveforms** opens a local, silent preview. Try **One only**, **Both** and **Neither** to see how interference affects the difference between recordings. Shared interference can disappear from the difference. **IR 5 ms** and **IR 50 ms** mark two windows on the same impulse response. **Two WAVs** displays two different local PCM recordings from the start of each file. Choose files with the same duration, sample rate and channel count, up to 24 MiB each. Cancelling preserves the current view. An invalid selection clears the curves. Without verified timing and measurement conditions no assessment is made. **5. Decay** is reserved for later evaluation.
+
+## Analyse a Player project
+
+Open **RoomEQ-Compare.pyw**, select **English report** and **Analyse Player project**. One matching project is preselected. Choose by name and date if there are several. Select **Calculate**, then **Open report**.
+
+A and, when present, B are each compared with the unmodified baseline. Each channel starts with the reason, the main seat and the least favourable change. The table lists all seats. Lower target errors are better. FilterCheck warnings and the Compare threshold use different calculations. Neither is an audibility threshold.
+
+The exercise treats all other seats as nearby. Left and right, window and corridor and the fixed 0.03 dB repeat offset are simulated. There are no actual recordings or listening verdicts. Recalculate an outdated step in its original module. Checksums detect accidental changes but cannot rule out tampering. Other comparisons still work independently.
 
 ## View the example without installing software
 
@@ -14,6 +30,8 @@ How close is each channel to your target? RoomEQ-Compare shows the error before 
 ![Main seat error falls by 2 dB on the left and 1.6 dB on the right.](images/en.svg)
 
 The example uses three artificial seats and four frequencies from 20 to 160 Hz. Its threshold is 0.1 dB. Below the channel tables, the report shows the left and right difference per frequency band. These values do not affect the verdict. A dash or an omitted band indicates missing data. Printing uses a light background.
+
+**New in 0.3.0** · [Practise a listening comparison](HOEREN.md). Choose between two or three hidden versions without sound. Separate choices. Player can optionally check synthetic copies for equal loudness.
 
 ## Calculate the example yourself
 
@@ -49,11 +67,24 @@ With matching grids, known matching smoothing and compatible level information, 
 
 Every printed page carries **UNVERIFIED**. The mean from 500 to 2000 Hz weights both octaves equally. It is omitted for incomplete coverage or gaps over 1/6 octave. A change of at least 1 dB in either direction prompts a note about a possible volume change. No levels are adjusted and no claim is made about audibility.
 
+## Three runs from Plan
+
+This path has been tested with synthetic data. Automatic handoff from Plan is still pending. Old receipts and text pairs keep their existing paths.
+
+1. Choose **Three runs**. Select **Practice** only for artificial data.
+2. For a self-check, select **Check runs** and open the folder containing Vergleichsplan.json, Aufnahme.json and the three archives. Compare checks everything and writes a new report. Missing original plan or archive digests are shown by run.
+3. Where technical evidence is unavailable, check the signal path and filters per channel. Only confirm facts you know. No, Unsure or closing leaves the assessment open. A conflict always stops the evaluation.
+4. Optionally, a second person checks the originals, roles, actual application and instructions. Choose **Review** to select their separate [Pruefung.json](PRUEFUNG.md), then **Check runs** again. Approval applies to these exact inputs.
+5. **Saved** verifies and opens a complete result folder with Stand.json under the local application folder **RoomEQ-Compare/Reihen**. A saved report shows its status at issue. Offline copies cannot detect later changes or withdrawals elsewhere. Check the current decision before reuse. Review names and measurements may be personal.
+
 ## Verified comparison and limitations
 
 **Two REW texts are insufficient for this workflow.** There is no direct MDAT import. A calibrated run with real hardware is still pending. Compare checks files. It does not start REW, play audio or send filters to devices.
 
 - **Completed comparison**. The input folder contains Abschluss.json, L, R and Seiten. An independently verified text file outside the input contains only the SHA-256 digest of Abschluss.json. This works without Spatial. If the result is unclear, check the source and the receipt. Never derive a new receipt from disputed files.
+- **[Two completed analyses](LAEUFE.md#two-completed-analyses)**. Compare frequency responses before and after a change with NumPy. Left and right stay separate.
+- **[Two campaigns](KAMPAGNEN.md)**. Compare reads two saved campaign reports without NumPy and shows changes by frequency band. Without a baseline, the effect of setting up the equipment again remains unknown.
+- **[Import one archive](IMPORT.md)**. The optional `import-rew` command creates a local JSON file for further checks. This command needs NumPy. Nothing is downloaded automatically.
 - **[Three archives](ARCHIVE.md)**. Compare reads REW-Archiv-1 without a Spatial installation. Only the **wohnzimmer** profile is supported, with P01 to P07, L by the window and R facing the hall. Other profiles or unverified roles stop the comparison. Independently verified instructions covering order, setup, target and filters are still required. A tool to issue this receipt is pending.
 
 For a completed comparison you can also use the following command from the parent directory containing **Results** and **Receipt.txt**.
