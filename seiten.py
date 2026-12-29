@@ -31,6 +31,9 @@ def lade(p, h):
 
 def messhinweise(plan, en=False):
     lines = []
+    if "pruefart" in plan:
+        import pruefart
+        lines.extend(pruefart.zeilen(plan["pruefart"], en))
     if plan.get("zeit_offen"):
         phasen = {"vorher":"before", "wiederholung":"repeat", "nachher":"after"}
         labels = [v if en else k for k, v in phasen.items() if k in plan["zeit_offen"]]

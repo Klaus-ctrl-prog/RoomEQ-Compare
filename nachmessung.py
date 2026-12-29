@@ -181,7 +181,8 @@ def hinweise(belege):
     return result
 
 
-def aus_archiv(plan, wurzel, ziel, *, uebung=False):
+def pruefe_reihen(plan, wurzel, ziel, *, uebung=False):
+    """Read and cross-check measurements before deciding actual filter use."""
     import archiv as rw
     import messmanifest as ri
     from messkette import (
@@ -279,11 +280,16 @@ def aus_archiv(plan, wurzel, ziel, *, uebung=False):
             for (ort,c),z in aus[phase].items():
                 if c == ch:
                     z["profil"] = profil if phase == "nachher" else "Ausgangszustand"
+    return aus, filterbelege
+
+
+def aus_archiv(plan, wurzel, ziel, *, uebung=False):
+    aus, filterbelege = pruefe_reihen(plan, wurzel, ziel, uebung=uebung)
     ok(plan["anwendung_bestaetigt"] is True, "Anwendung des Profils ungeprüft")
     return aus, filterbelege
 
 
-def schreiben(plan, daten, ziel, *, simulation, belege=None, plan_hash=None):
+def schreiben(plan, daten, ziel, *, simulation, belege=None, plan_hash=None, pruefart=None):
     ok(plan["synthetisch"] is simulation and type(simulation) is bool, "Herkunft")
     ok(simulation or belege, "Filterantworten fehlen")
     ok(plan["kanaltest"] == {"L":"Fenster","R":"Flur"}, "Seiten ungeprüft")
@@ -310,6 +316,11 @@ def schreiben(plan, daten, ziel, *, simulation, belege=None, plan_hash=None):
             ok(phase == "nachher" or z["profil"] == r["profil"], "Filter bei Wiederholung verändert")
             ok(len(z["hz"]) == len(z["db"]), "Länge")
     hinweis = hinweise(belege or {})
+    if pruefart is not None:
+        import pruefart as vermerk
+        vermerk.zeilen(pruefart)
+        ok(pruefart["freigabe_sha256"] == plan_hash, "Prüfart passt nicht zur Vorgabe")
+        hinweis["pruefart"] = pruefart
     lokal(ziel.absolute()).mkdir(parents=True, exist_ok=False)
     try:
         nachweise = {"synthetisch":simulation, "filter":belege,
