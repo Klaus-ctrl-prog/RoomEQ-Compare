@@ -78,10 +78,10 @@ def bericht_oeffnen(html, digest, status, wahl=None, *, standard=False):
 
 
 def main():
-    root = tk.Tk()
+    root = fenster.wurzel()
     root.withdraw()
     tkfarben.apply(root, farben.palette())
-    root.title("RoomEQ-Compare")
+    root.title("RoomEQ-Compare 0.4.0 · Vorabversion / Pre-release")
     status = tk.StringVar(value="Beispiel starten oder Ordner wählen / Run Demo or choose a folder")
     files = tk.StringVar()
     q = queue.Queue()
@@ -154,8 +154,7 @@ def main():
         stop.configure(state="normal")
         show.configure(state="disabled")
         wahl.pack_forget()
-        task = threading.Thread(target=worker, args=(arbeit, demo))
-        task.start()
+        task = fenster.start_worker(worker, arbeit, demo)
         status.set("Prüfung läuft / Checking")
 
     def zustimmen(stand):
@@ -166,10 +165,14 @@ def main():
             status.set(str(e))
         yes.configure(state="disabled")
 
+    seat_windows = set()
+
     def beenden():
         nonlocal closing
         closing = True
         stopp.set()
+        for window in tuple(seat_windows):
+            window.close()
 
     view = textfenster.Vorschau(root, frame, ablage, stopp, en, bericht_oeffnen)
 
@@ -201,7 +204,7 @@ def main():
                                    command=lambda b=bericht: bericht_oeffnen(b[0], b[1], status, wahl))
                 else:
                     show.configure(state="disabled")
-        if closing and task is None and not view.running and not reihen.running and not hoeren.running and not projekte.running:
+        if closing and not seat_windows and task is None and not view.running and not reihen.running and not hoeren.running and not projekte.running:
             root.destroy()
         else:
             root.after(100, tick)
@@ -237,10 +240,39 @@ def main():
     hoerstart = ttk.Button(extras, text="Hörvergleich · Übung / Listening practice", command=hoeren.enter)
     hoerstart.pack(side="left", padx=4)
     buttons.append(hoerstart)
-    projektstart = ttk.Button(frame, text="Player-Projekt auswerten / Analyse Player project",
+    def bass():
+        try:
+            import bassuebung
+            bassuebung.oeffnen(root)
+        except (ImportError, OSError, ValueError, tk.TclError):
+            status.set("Bassübung nicht verfügbar / Bass practice unavailable")
+
+    training = ttk.Frame(frame)
+    training.pack(anchor="w")
+    bassstart = ttk.Button(training, text="Bass · Übung / Practice", command=bass,
+                           style="Main.TButton")
+    bassstart.pack(side="right", padx=4)
+    buttons.append(bassstart)
+    projektstart = ttk.Button(training, text="Player-Projekt auswerten / Analyse Player project",
                               command=projekte.enter)
     projektstart.pack(anchor="w", padx=4, pady=3)
     buttons.append(projektstart)
+    def seats():
+        if closing:
+            return
+        try:
+            import platzfenster
+            window = platzfenster.Seats(
+                root, ablage, en.get(), bericht_oeffnen, on_close=seat_windows.discard
+            )
+            seat_windows.add(window)
+        except (ImportError, OSError, ValueError, tk.TclError):
+            status.set("Platzvergleich nicht verfügbar / Seat comparison unavailable")
+
+    mehr = ttk.Button(frame, text="Mehrere Plätze · REW / Multiple seats", command=seats,
+                      style="Main.TButton")
+    mehr.pack(anchor="w", padx=4, pady=3)
+    buttons.append(mehr)
     ttk.Label(frame, textvariable=status, wraplength=520).pack(anchor="w", pady=8)
     yes = ttk.Button(frame, text="Aufbau am Gerät geprüft / Setup verified at device", state="disabled")
     yes.pack(anchor="w", pady=4)

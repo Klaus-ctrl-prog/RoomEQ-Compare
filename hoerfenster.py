@@ -1,10 +1,10 @@
 """Local guided practice inside the existing Compare window."""
 
 import queue
-import threading
 import tkinter as tk
 from tkinter import ttk
 
+import fenster
 import farben
 import hoerprobe
 import hoerwahl as hw
@@ -230,7 +230,7 @@ class Ansicht:
                 )
 
         try:
-            threading.Thread(target=build).start()
+            fenster.start_worker(build)
         except RuntimeError:
             done.put(("blocked", None))
         self.frame.after(50, poll)

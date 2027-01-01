@@ -1,10 +1,10 @@
 """Choose a practice by name and date. No automatic browser launch."""
 
 import queue
-import threading
 import tkinter as tk
 from tkinter import ttk
 
+import fenster
 import projektvergleich as pv
 import roomprojekt as rp
 
@@ -88,9 +88,7 @@ class Ansicht:
         self.status.set(self.tr("Prüfung läuft …", "Checking …"))
         for w in (self.choice, self.start, self.show, self.back):
             w.configure(state="disabled")
-        threading.Thread(
-            target=_work, args=(self.inbox, project, self.folder, self.english.get()), daemon=True
-        ).start()
+        fenster.start_worker(_work, self.inbox, project, self.folder, self.english.get())
         self.root.after(65, self.poll)
 
     def poll(self):

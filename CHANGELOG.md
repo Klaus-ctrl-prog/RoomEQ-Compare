@@ -1,5 +1,16 @@
+[RoomEQ-Compare 0.4.0 herunterladen / Download · ZIP](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.4.0/RoomEQ-Compare-0.4.0.zip)
+
 # RoomEQ-Compare
-[Download · RoomEQ-Compare-0.3.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.3.0/RoomEQ-Compare-0.3.0.zip)
+
+## 0.4.0 · Vorabversion / Pre-release · 2027-01-01
+
+- Beim Schließen eines Platzvergleichs wird die laufende Arbeit abgebrochen. Fenster werden im Hauptthread freigegeben. / Closing a seat comparison requests cancellation. Windows are released on the UI thread.
+- **Korrektur gegenüber 0.3.0 / Fix since 0.3.0** · Der Einzelvergleich erkennt die REW-Glättung „Variable“ und „Var“ als gleich. Verschiedene Glättungen bleiben offen. / Single-pair comparison now recognises REW’s “Variable” and “Var” as the same smoothing. Different settings still block comparison.
+
+- **REW** · Gemeinsames Band und logarithmische Interpolation für lineare und gerundete Frequenzraster. Hauskurve nur nach Pegelwahl. / Shared band and log-frequency interpolation for linear and rounded grids. Explicit level choice for house curves.
+- **Mehrere Plätze / Multiple seats** · Lokale REW-Texte automatisch zuordnen, offene Fälle per Klick klären, größte Verluste je Kanal zeigen. Zwei künstliche Beispiele, nur Methode 1. / Match local REW texts, resolve gaps by selection and see the largest loss per channel. Two synthetic examples, frequency response only.
+- **Deutsch** · Die [Bassübung](README.md) vergleicht den Pegel, den Abstand zum Ziel und den relativen Nachlauf an zwei künstlichen Plätzen. Fehlende Angaben halten das Zeiturteil offen. Ein separates Beispiel erklärt den gemeinsamen Vorpegel. Bei einer vorübergehend gesperrten Tcl-Startdatei versucht Compare den Start einmal erneut.
+- **English** · [Bass practice](README.en.md) compares level, distance from target and relative late energy at two synthetic seats. Missing evidence leaves timing open. A separate example explains the shared preamp. Compare retries once if a Tcl startup file is temporarily unavailable.
 
 ## 0.3.0 · 2026-12-29 · Vorabversion / Preview
 

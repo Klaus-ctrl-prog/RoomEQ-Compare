@@ -825,7 +825,7 @@ def build_pipeline_input(
             # ergibt beim erneuten Import dieselben Bytes (run_id stabil).
             # Commit und Python stehen in report.json (pipeline.py).
             "tool": "RoomEQ-Compare import-rew",
-            "analyzer_version": "0.3.0",
+            "analyzer_version": "0.4.0",
             "manifest_run_id": manifest.get("run_id"),
             "aba_state": aba_state,
             "timing_qc": manifest.get("timing_qc"),

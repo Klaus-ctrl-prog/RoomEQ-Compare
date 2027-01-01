@@ -62,7 +62,7 @@ def seite(ordner, index, h, en):
            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">',
            "<title>RoomEQ-Compare · " + art + "</title><style>" + farbenliste(farben.DARK) + CSS +
            "@media print{" + farbenliste(farben.PAPER) + "}</style></head><body>",
-           "<header>RoomEQ-Compare &nbsp; / &nbsp; 0.3.0</header><h1>" + titel + "</h1>",
+           "<header>RoomEQ-Compare &nbsp; / &nbsp; 0.4.0</header><h1>" + titel + "</h1>",
            "<strong>" + art + "</strong>"]
     for line in seiten.messhinweise(index, en):
         if "pruefart" in index and line.startswith(("Selbst geprüft", "Unabhängig bestätigt",

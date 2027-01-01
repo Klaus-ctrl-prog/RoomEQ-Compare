@@ -47,6 +47,17 @@ class Preview(unittest.TestCase):
         self.b.write_bytes(b)
         return self.tv.paar(self.a, self.b, self.stop)
 
+    def test_variable_smoothing_in_single_pair(self):
+        for label in ("Variable", "var", "VAR"):
+            pair = self.pair(fake(smooth="Variable"), fake(1, smooth=label))
+            self.assertIsNone(pair.reason)
+            self.assertAlmostEqual(pair.mean, 1.0)
+            self.assertTrue(pair.hint)
+        for label in ("None", None, "Psy", "VariableX", "1/6 octave"):
+            pair = self.pair(fake(smooth="Variable"), fake(1, smooth=label))
+            self.assertIsNone(pair.delta)
+            self.assertIsNotNone(pair.reason)
+
     def test_signed_and_threshold(self):
         for x in (-2, 2, -1, 1, -.99, .99):
             with self.subTest(offset=x):

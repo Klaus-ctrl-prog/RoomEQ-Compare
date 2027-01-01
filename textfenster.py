@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 import queue
-import threading
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, ttk
 
+import fenster
 import schleife
 import textvergleich
 
@@ -98,22 +98,25 @@ class Vorschau:
         for item in [*self.controls, self.swap]:
             item.configure(state="disabled")
         self.cancel.configure(state="normal")
-        threading.Thread(target=self._worker, args=(a, b, self.english.get())).start()
+        fenster.start_worker(
+            self._worker, self.result, self.stop, self.folder, a, b, self.english.get()
+        )
         self.frame.after(80, self._poll)
 
-    def _worker(self, a: Path, b: Path, en: bool) -> None:
+    @staticmethod
+    def _worker(result, stop, folder, a: Path, b: Path, en: bool) -> None:
         try:
-            path, digest = textvergleich.schreiben(a, b, self.folder, en, self.stop)
+            path, digest = textvergleich.schreiben(a, b, folder, en, stop)
         except (ValueError, schleife.Halt) as exc:
             message = str(exc)
             if message in ("link", "local"):
                 message = "Lokale Pfade ohne Verknüpfungen wählen / Use local paths without links"
-            self.result.put((None, None, message))
+            result.put((None, None, message))
         except (OSError, RuntimeError, ArithmeticError, MemoryError):
             # The worker must return control to Tk even for unexpected I/O failures.
-            self.result.put((None, None, "Lokale Dateien und Ziel prüfen / Check local files and output"))
+            result.put((None, None, "Lokale Dateien und Ziel prüfen / Check local files and output"))
         else:
-            self.result.put((path, digest, "Vorschau bereit / Preview ready"))
+            result.put((path, digest, "Vorschau bereit / Preview ready"))
 
     def _poll(self):
         try:

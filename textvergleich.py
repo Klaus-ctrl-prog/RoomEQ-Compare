@@ -22,7 +22,7 @@ KEYS = {"channel": "channel", "kanal": "channel", "position": "seat", "seat": "s
         "platz": "seat", "measurement": "title", "messung": "title",
         "smoothing": "smooth", "glättung": "smooth", "spl reference": "ref",
         "spl-referenz": "ref", "spl offset": "offset", "spl-offset": "offset",
-        "c-weighting compensation": "weight"}
+        "c-weighting compensation": "weight", "target level": "target_level"}
 CHANNELS = {"l": "L", "left": "L", "links": "L", "r": "R", "right": "R",
             "rechts": "R", "l+r": "LR", "r+l": "LR", "lr": "LR"}
 
@@ -98,6 +98,8 @@ def _meta(meta, line):
         if name in meta or not value.strip():
             raise ValueError("Leeres oder doppeltes Feld / Empty or repeated field")
         meta[name] = " ".join(value.casefold().split())
+        if name == "smooth" and meta[name] == "variable":
+            meta[name] = "var"
 
 
 def _roles(meta: dict[str, str]) -> None:
@@ -232,6 +234,11 @@ def paar(before, after, stop):
         raise ValueError("Doppelte Kurve / Duplicate curve")
     if _read(before, stop)[1] != a.digest or _read(after, stop)[1] != b.digest:
         raise ValueError(CHANGED)
+    return differenz(a, b)
+
+
+def differenz(a, b):
+    """Use only after checking identity, assignment and duplicates."""
     reason = _reason(a, b)
     if reason:
         return Pair(a, b, None, reason, None, None)
