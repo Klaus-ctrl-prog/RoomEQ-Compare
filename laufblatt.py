@@ -108,7 +108,7 @@ def render_compare_html(report, *, en=False):
            '<meta name="viewport" content="width=device-width,initial-scale=1">',
            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">',
            f"<title>RoomEQ-Compare · {title}</title><style>{css}</style></head><body>",
-           "<header>4. RoomEQ-Compare &nbsp; / &nbsp; 0.3.0</header>",
+           "<header>4. RoomEQ-Compare &nbsp; / &nbsp; 0.4.0</header>",
            f"<h1>{title}</h1>",
            "<p>" + t("Δ ist der Pegel nach der Änderung minus dem Pegel davor. Positiv bedeutet lauter. "
                      "Ob das besser klingt oder ein Filter aktiv war, bleibt offen.",

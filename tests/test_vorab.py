@@ -35,12 +35,16 @@ class Vorschau(unittest.TestCase):
         for name, lang in (("README.md", "de"), ("README.en.md", "en")):
             with self.subTest(name=name):
                 text = (ROOT / name).read_text("utf8")
-                self.assertEqual("# 4. RoomEQ-Compare 0.3.0", text.splitlines()[0])
+                self.assertEqual("# 4. RoomEQ-Compare 0.4.0", text.splitlines()[2])
                 url = ("https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/"
-                       "releases/download/v0.3.0/RoomEQ-Compare-0.3.0.zip")
-                self.assertTrue(text.splitlines()[1].endswith(f"]({url})"))
+                       "releases/download/v0.4.0/RoomEQ-Compare-0.4.0.zip")
+                self.assertTrue(text.splitlines()[0].endswith(f"]({url})"))
                 self.assertNotIn("0.3.0-dev", text)
-                self.assertIn("29.12.2026" if lang == "de" else "29 December 2026", text)
+                self.assertIn("01.01.2027" if lang == "de" else "1 January 2027", text)
+                self.assertIn("Bass · Übung / Practice", text)
+                self.assertIn("Vorabversion" if lang == "de" else "pre-release", text)
+                self.assertNotIn("releases/download/v0.3.0", text)
+                self.assertEqual(text.count(url), 1)
                 self.assertIn("wohnzimmer", text)
                 self.assertIn("SECURITY.md", text)
                 self.assertTrue((ROOT / ".github" / "ISSUE_TEMPLATE" / ("feedback-" + lang + ".yml")).is_file())

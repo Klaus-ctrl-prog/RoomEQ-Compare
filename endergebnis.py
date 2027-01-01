@@ -118,10 +118,14 @@ def grenze(ordner, plan, a, b):
                 or not text(b["zustand"], "Zustand nachher")):
             raise ValueError("Wiederholung unklar")
         pruefen(plan, a, r)
-        ort, streuung = kurvenstreuung(a, r)
-        return max(0.1, streuung), f"Größte RMS-Abweichung der Wiederholung {ort} · {streuung:.3f} dB"
+        return wiederholgrenze(a, r)
     except (ValueError, OSError, KeyError, TypeError, OverflowError, RecursionError):
         return None, "Die unveränderte Wiederholungsmessung fehlt oder passt nicht."
+
+
+def wiederholgrenze(a, r):
+    ort, streuung = kurvenstreuung(a, r)
+    return max(0.1, streuung), f"Größte RMS-Abweichung der Wiederholung {ort} · {streuung:.3f} dB"
 
 
 def richtung(d, t):
@@ -158,7 +162,13 @@ def auswerten(plan, a, b, ordner):
             zusatz = "deutlich " if x > 1.5 else ""
             satz += f", an einem {wo} Platz {zusatz}schlechter"
     v["satz"] = satz + "."
-    if plan.get("wertbar") is not True:
+    u, grund = gruppenurteil(plan.get("wertbar"), h, n, f, x, t)
+    return u, grund, werte, v
+
+
+def gruppenurteil(wertbar, h, n, f, x, t):
+    """Apply the same decision after the source-specific checks."""
+    if wertbar is not True:
         u, grund = OFFEN, "Zulassung für diese Auswertung fehlt."
     elif x > 1.5 and x >= t:
         u, grund = "schlechter", "Ein Platz verliert mehr als 1,5 dB."
@@ -175,7 +185,7 @@ def auswerten(plan, a, b, ordner):
         u, grund = OFFEN, "Die Änderungen der Mittelwerte liegen unter der Grenze."
     else:
         u, grund = OFFEN, "Die Gruppen zeigen keinen gemeinsamen Vorteil."
-    return u, grund, werte, v
+    return u, grund
 
 
 def blatt(ordner):

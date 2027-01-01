@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import queue
-import threading
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, ttk
@@ -11,6 +10,7 @@ from uuid import uuid4
 
 import compare
 import farben
+import fenster
 import pruefart
 from lokalpfad import lokal
 
@@ -178,14 +178,15 @@ class Ansicht:
             w.configure(state="disabled")
         en = self.english.get()
         args = (Path(folder), saved, self.practice.get(), en, self.review)
-        threading.Thread(target=self.worker, args=args).start()
+        fenster.start_worker(self.worker, self.events, self.stop, self.folder, *args)
         self.frame.after(60, self.poll)
 
-    def worker(self, folder, saved, practice, en, review):
+    @staticmethod
+    def worker(events, stop, output, folder, saved, practice, en, review):
         def ask(info):
             gate = queue.Queue(maxsize=1)
-            self.events.put(("frage", _frage(info, en), gate))
-            while not self.stop.is_set():
+            events.put(("frage", _frage(info, en), gate))
+            while not stop.is_set():
                 try:
                     return gate.get(timeout=0.1)
                 except queue.Empty:
@@ -196,7 +197,7 @@ class Ansicht:
             if saved:
                 page = pruefart.oeffnen(folder)
             else:
-                local = lokal(self.folder.absolute())
+                local = lokal(output.absolute())
                 if local.resolve().is_relative_to(lokal(folder.absolute()).resolve()):
                     raise ValueError("Getrennte Ordner wählen / Separate folders required")
                 local.mkdir(exist_ok=True, parents=True)
@@ -207,16 +208,16 @@ class Ansicht:
                     en=en,
                     pruefung=review,
                     fragen=ask,
-                    stopp=self.stop.is_set,
+                    stopp=stop.is_set,
                 )
             info = compare.ende.lesen(page.parent / "Ergebnis" / "Abschluss.json")
             messages = compare.ende.messhinweise(info, en)
             if info["synthetisch"]:
                 messages.insert(0, "SYNTHETIC" if en else "SYNTHETISCH")
             messages.append(str(page.parent))
-            self.events.put(("ok", "\n\n".join(messages), (page, compare.digest(page))))
+            events.put(("ok", "\n\n".join(messages), (page, compare.digest(page))))
         except (ValueError, InterruptedError) as exc:
-            self.events.put(("offen", str(exc), None))
+            events.put(("offen", str(exc), None))
         except (
             OSError,
             RuntimeError,
@@ -227,7 +228,7 @@ class Ansicht:
             ArithmeticError,
             MemoryError,
         ):
-            self.events.put(("offen", "Dateien oder Ausgabe prüfen / Check source files and destination", None))
+            events.put(("offen", "Dateien oder Ausgabe prüfen / Check source files and destination", None))
 
     def answer(self, value):
         if self.pending is not None:

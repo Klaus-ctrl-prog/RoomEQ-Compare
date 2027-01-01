@@ -1,9 +1,37 @@
-# 4. RoomEQ-Compare 0.3.0
-[Herunterladen · RoomEQ-Compare-0.3.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.3.0/RoomEQ-Compare-0.3.0.zip)
+[RoomEQ-Compare 0.4.0 herunterladen · ZIP](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.4.0/RoomEQ-Compare-0.4.0.zip)
+
+# 4. RoomEQ-Compare 0.4.0
 
 [English](README.en.md) · [Änderungen](CHANGELOG.md) · [MIT](LICENSE) · [Sicherheit](SECURITY.md) · [Rückmeldung](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/issues/new?template=feedback-de.yml)
 
-**Vorabversion vom 29.12.2026** · Für den ersten Blick genügt [der Beispielbericht](Berichte/de.html) in Brave. Das Player-Projekt und der Hörvergleich nutzen künstliche Daten. Die Prüfung mit echten Messreihen am Hörplatz steht noch aus. Das Programm startet weder Aufnahme noch Wiedergabe.
+**Vorabversion 0.4.0** · Für den ersten Blick genügt [der Beispielbericht](Berichte/de.html) in Brave. Das Player-Projekt und der Hörvergleich nutzen künstliche Daten. Die Prüfung mit echten Messreihen am Hörplatz steht noch aus. Das Programm startet weder Aufnahme noch Wiedergabe.
+
+## Wurde es an meinen Plätzen besser?
+
+Öffnen Sie `RoomEQ-Compare.pyw` und wählen Sie **Mehrere Plätze · REW / Multiple seats**. **Beispiel** öffnet eine künstliche Messreihe. Links sinkt der Fehler im Nahmittel, aber P03 verliert 1,8 dB. Dieser Verlust entscheidet das linke Urteil. Rechts gewinnen alle drei Plätze. **Bericht öffnen** zeigt die Kurven. Die Übung bleibt stumm.
+
+1. **Ordner wählen.** Je Platz und Kanal einen einzelnen REW-Text mit Hz und SPL(dB) pro Messphase verwenden. Compare liest direkt im Ordner liegende `.txt` und `.frd` ohne Verknüpfungen. Beispiele für eindeutige Namen stehen in [Seat-demo/DE](Seat-demo/DE). Aus Namen und Kopfzeilen erkennt es etwa `P01 L Vorher`, `P01 L Wiederholung` und `P01 L Nachher`. Die Wiederholung ist eine unabhängige Messung des unveränderten Ausgangszustands.
+2. **Zielkurve wählen.** Ein absolutes Ziel lässt sich in REW mit **Generate measurement from target shape** als eigene Kurve erzeugen und dann als Messung exportieren. Das ist der passende Weg, wenn auch die Zielform des Lautsprechers berücksichtigt werden soll. Für reine [Hauskurven](https://www.roomeqwizard.com/help/help_en-GB/html/housecurve.html) genügen aufsteigende Paare aus Frequenz in Hz und Versatz in dB, etwa mit Leerzeichen oder Tabulator getrennt. Bei einem Zweispaltentext oder einer Kurve mit Werten bis 0 dB oder darunter verlangt Compare eine Entscheidung. **Hauskurve · Zielpegel addieren** zeigt den gemeinsamen Zielpegel aus den Messköpfen vor dem Klick an. Er wird als flache Basis nur zum Ziel addiert. Ohne gemeinsamen Wert bleibt die Option aus. **Zielwerte absolut** nur für tatsächliche Absolutwerte wählen. Es gibt keine automatische Verschiebung.
+3. Eine Zeile wählen, offene Zuordnungen über die Auswahllisten klären. Widersprüche zu Platz oder Kanal im Dateikopf müssen an der Quelle geklärt werden. **Als Hauptplatz** setzt den Mittelpunkt. **Übrige nah** ordnet die noch offenen Plätze als nah ein. Entfernte Plätze einzeln als **Fern** markieren. **Datei auslassen** schließt genau diese Datei aus. Der Bericht nennt die Anzahl.
+4. Nur bei gleichem Aufbau, Messweg, Pegelbezug und Fenster sowie unabhängiger Wiederholung bestätigen. **Auswerten** speichert einen neuen lokalen Bericht. **Bericht öffnen** zeigt ihn in Brave. Die Quellen bleiben unverändert. Bei Änderungen neu einlesen.
+
+Der Bericht zeigt den Pegelunterschied von 500 bis 2000 Hz bei ausreichender Abdeckung und die Kurven ohne automatischen Ausgleich. Für das Urteil je Kanal sind ein Hauptplatz, mindestens ein naher Platz und das gemeinsame logarithmische Raster erforderlich. Der Zielfehler ist der quadratische Mittelwert der Abstände in dB mit anschließender Quadratwurzel. Die Grenze ist die größte entsprechende Differenz zwischen Vorher und Wiederholung, mindestens 0,1 dB. Ein Verlust über 1,5 dB, der mindestens die Grenze erreicht, hat Vorrang. Der größte Verlust bleibt sichtbar. Aussagen gelten nur für die ausgewählten Plätze und die Messkurve. Textdaten belegen weder die reale Messkette noch einen Höreindruck. Kein Gesamturteil.
+
+**Was REW liefert.** Im [EQ-Fenster](https://www.roomeqwizard.com/betahelp/help/html/eqwindow.html) sind Hauskurven Zusätze zur Zielform. Beim [Textexport](https://www.roomeqwizard.com/betahelp/help/html/file.html) kann eine aktive SPL-Referenz den ausgegebenen Pegel verändern. Ohne gesonderte Referenzzeile verwendet Compare die Spalte SPL(dB) wie exportiert. Bestätigen Sie nur, wenn alle Messungen denselben Bezug haben und in REW keine relative Anzeige aktiv war. Widersprüche, ungleiche Glättung und falsche Einheiten verhindern das Urteil. Ohne passendes Ziel oder Wiederholung bleiben nur die verwertbaren Unterschiede.
+
+**Raster.** Die künstlichen Beispiele zeigen links 96 Punkte pro Oktave mit gerundeten Frequenzen und rechts ein lineares Raster. Pro Kanal zählt das gemeinsame Band von Messungen und Ziel innerhalb von 20 Hz bis 20 kHz. Compare interpoliert dB linear über log₁₀(f), auch für Hauskurven, und verlängert keine Kurve. Es nutzt 7.680 Schritte je Dekade, also 48 Unterteilungen je R160-Schritt. Die höhere Rechendichte erzeugt keine neuen Messdetails. Anfang, Ende und Punktzahl stehen im Bericht. Bei nur einem gemeinsamen Rasterpunkt bleibt der Vergleich offen.
+
+## Bassübung · Was bleibt nach 100 Millisekunden?
+
+**Vorabversion · 01.01.2027.** Öffnen Sie `RoomEQ-Compare.pyw` und wählen Sie **Bass · Übung / Practice** und **DE**. Das Beispiel läuft ohne Ton, Internet, REW oder eigene Dateien. Beide Plätze, beide Kanäle und alle Pegel sind künstlich.
+
+1. Wählen Sie **Vorn · L**. Der frühe Pegel fällt von +5 auf +2 dB, der späte von −7 auf −10 dB. Beide sinken um 3 dB. Bezogen auf den frühen Pegel bleibt der Nachlauf bei −12 dB.
+2. Wechseln Sie zu **Vorn · R**. Der frühe Pegel sinkt genauso stark, der späte auf −14 dB. Der relative Nachlauf sinkt damit von −12 auf −16 dB. **Hinten · L** zeigt, warum leiser einen größeren Abstand zum Ziel bedeuten kann.
+3. Lassen Sie den Zeitbezug oder den späten Bandwert weg. Der Nachlauf bleibt offen. Schalten Sie die Angabe wieder zu, um den Vergleich fortzusetzen. **Schließen** beendet die Übung. Beim erneuten Öffnen beginnt sie mit den vollständigen Beispieldaten.
+
+Das Beispiel vergleicht bei 63 Hz die Bandpegel von 0–100 und 100–200 ms. Das Ziel für das erste Fenster liegt bei 0 dB. Der Fehler ist der Betrag des Abstands davon. Der relative Nachlauf ist der späte minus der frühe Pegel. Die Änderung ist der Wert nachher minus vorher. Die Balken zeigen −24 bis 0 dB. Aus zwei Fenstern folgt keine Nachhallzeit.
+
+Der Vorpegel ist ein getrenntes Rechenbeispiel. Zwei überlappende, parametrische Filter werden gemeinsam bei 48 kHz berechnet. Die gemeinsame Absenkung richtet sich nach der oberen Grenze des Summenfrequenzgangs. Das Beispiel stellt kein Gerät ein und trifft keine Aussage über einzelne Signalspitzen.
 
 [Klirr aus Dateien](KLIRR.md) · 0.3.0 zeigt getrennte Rohwerte. Die Wertung bleibt offen.
 

@@ -1,9 +1,37 @@
-# 4. RoomEQ-Compare 0.3.0
-[Download · RoomEQ-Compare-0.3.0.zip](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.3.0/RoomEQ-Compare-0.3.0.zip)
+[Download RoomEQ-Compare 0.4.0 · ZIP](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/releases/download/v0.4.0/RoomEQ-Compare-0.4.0.zip)
+
+# 4. RoomEQ-Compare 0.4.0
 
 [Deutsch](README.md) · [Changes](CHANGELOG.md) · [MIT](LICENSE) · [Security](SECURITY.md) · [Feedback](https://github.com/Klaus-ctrl-prog/RoomEQ-Compare/issues/new?template=feedback-en.yml)
 
-**Preview dated 29 December 2026** · Open the [sample report](Berichte/en.html) in Brave to get started. The Player project and listening exercise use synthetic data. Validation with real measurements at the listening position is still pending. The program starts neither recording nor playback.
+**0.4.0 pre-release** · Open the [sample report](Berichte/en.html) in Brave to get started. The Player project and listening exercise use synthetic data. Validation with real measurements at the listening position is still pending. The program starts neither recording nor playback.
+
+## Did my seats improve?
+
+Open `RoomEQ-Compare.pyw`, select **English report**, then **Mehrere Plätze · REW / Multiple seats**. **Example** loads a silent synthetic comparison. The left channel improves on average at near seats but P03 loses 1.8 dB. That loss determines the left verdict. All three seats improve on the right. **Open report** shows the curves.
+
+1. **Choose folder.** Use one REW text export with Hz and SPL(dB) for each seat, channel and phase. Compare reads local `.txt` and `.frd` files directly in that folder, without links. See [Seat-demo/EN](Seat-demo/EN) for examples. File names and headers can identify `P01 L Before`, `P01 L Repeat` and `P01 L After`. The repeat is an independent measurement of the unchanged before state.
+2. **Choose target.** Use **Generate measurement from target shape** in REW and export the resulting response as a measurement for an absolute target that includes the speaker target shape. A plain [house curve](https://www.roomeqwizard.com/help/help_en-GB/html/housecurve.html) contains increasing frequencies in Hz and offsets in dB, separated for example by spaces or tabs. A plain two-column file or a target reaching 0 dB or below requires a choice. **House curve · Add target level** shows the shared header level before selection. The program adds it to the target alone as a flat baseline. This option stays disabled if no common level is available. Only select **Absolute target values** for actual absolute SPL. No automatic shift.
+3. Select a row and resolve gaps with the dropdowns. Resolve conflicts with a header seat or channel at the source. **Set main seat** selects the centre. **Rest near** assigns ungrouped seats to the near group. Mark far seats individually. **Skip file** excludes just that file. The report counts exclusions.
+4. Confirm only if setup, signal path, level reference and window match and the repeat is independent. **Compare** saves a new local report. **Open report** shows it in Brave. Source files stay unchanged. Reload after changes.
+
+The report shows the level shift across 500–2000 Hz if coverage permits, plus the curves without automatic alignment. A channel verdict requires a main seat, at least one near seat and a common logarithmic grid. Target error is the root mean square distance in dB. The threshold is the largest such difference between before and repeat, at least 0.1 dB. A loss above 1.5 dB that reaches the threshold takes priority. The largest loss stays visible. Findings apply only to the selected seats and their frequency responses. Text files cannot verify the measurement chain or listening impression. No overall verdict.
+
+**REW data.** In the [EQ window](https://www.roomeqwizard.com/betahelp/help/html/eqwindow.html), a house curve modifies the target shape. A selected SPL reference can affect the [text export](https://www.roomeqwizard.com/betahelp/help/html/file.html). If there is no separate reference field, Compare uses the SPL(dB) column as exported. Only confirm when all measurements share a reference and REW was not showing relative levels. Conflicting references, different smoothing and wrong units prevent a verdict. Without a suitable target or repeat only comparable differences remain.
+
+**Grid.** The synthetic examples use 96 points per octave with rounded frequencies on the left and linear spacing on the right. Each channel uses the shared coverage of measurements and target within 20 Hz to 20 kHz. Compare interpolates dB linearly in log₁₀(f), including for house curves, without extrapolation. It uses 7,680 steps per decade, 48 subdivisions per R160 step. Denser interpolation does not add measurement detail. The report gives the actual endpoints and point count. Fewer than two shared grid points leave the comparison open.
+
+## Bass practice · What remains after 100 milliseconds?
+
+**Pre-release · 1 January 2027.** Open `RoomEQ-Compare.pyw`, choose **Bass · Übung / Practice**, then **EN**. The silent exercise needs no internet, REW or personal files. Both seats, both channels and all levels are synthetic.
+
+1. Select **Front · L**. The early level falls from +5 to +2 dB and the late level from −7 to −10 dB. Both drop by 3 dB. Relative to the early level, the tail stays at −12 dB.
+2. Select **Front · R**. The early level drops by the same amount while the late level falls to −14 dB. The relative tail falls from −12 to −16 dB. **Back · L** shows how a lower level can move further from the target.
+3. Omit the timing reference or the late band level. The relative tail stays open. Restore the missing information to resume the comparison. **Close** ends the exercise. Reopening it restores the full sample data.
+
+At 63 Hz, the exercise compares the band levels in two windows, 0–100 and 100–200 ms. The early target is 0 dB. Error is the absolute distance from that target. The relative tail equals late minus early level. Change means after minus before. The bars span −24 to 0 dB. Two windows cannot establish reverberation time.
+
+The preamp is a separate example. Two overlapping parametric filters are evaluated together at 48 kHz. The upper bound on their combined frequency response determines the shared attenuation. The exercise changes no device settings and makes no claim about signal peaks.
 
 [Distortion from files](KLIRR.md) · 0.3.0 shows unlinked raw readings. No verdict yet.
 
